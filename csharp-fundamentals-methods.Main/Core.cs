@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -27,7 +28,7 @@ namespace csharp_fundamentals_methods.Main
         //TODO: 1. Create a method that accepts a name and returns a greeting
         public string greet(string name)
         {
-            throw new NotImplementedException();
+            return $"Hello {name}!";
         }
 
         //TODO: 2. Increment a number
@@ -36,7 +37,7 @@ namespace csharp_fundamentals_methods.Main
          */
         public int increment(int number)
         {
-            throw new NotImplementedException();
+            return number + 1;
         }
 
         //TODO: 3. Construct a friendly greeting
@@ -50,7 +51,7 @@ namespace csharp_fundamentals_methods.Main
          */
         public string happilyGreet(string name)
         {
-            throw new NotImplementedException();
+            return $"Hi, {name} :)";
         }
 
         //TODO: 4. Construct an array of numbers
@@ -67,7 +68,18 @@ namespace csharp_fundamentals_methods.Main
 
         public int[] constructNumberArray(int lower, int upper)
         {
-            int[] resultArray = { };
+            Console.WriteLine($"lower: {lower}, upper: {upper}");
+            //int[] resultArray = {  };
+            int size = Math.Abs(lower - upper);
+            int[] resultArray = new int[size+1];
+
+            int idx = 0;
+
+            for (int i = lower; i <= upper; i++)
+            {
+                resultArray[idx] = i;
+                idx = idx + 1;
+            }
 
             return resultArray;
         }
@@ -86,7 +98,8 @@ namespace csharp_fundamentals_methods.Main
 
         public string shout(string phrase, int number)
         {
-            return $"";
+            return $"{phrase.ToUpper()}" + String.Concat(Enumerable.Repeat("!", number));
+            ;
         }
     }
 }
