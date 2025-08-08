@@ -20,7 +20,18 @@ namespace csharp_fundamentals_methods.Main
         */
         public string timerStatus(int timeLeftInMin)
         {
-            throw new NotImplementedException();
+            if (timeLeftInMin == 0)
+            {
+                return "The cake is ready!";
+            }
+            else if (timeLeftInMin > 0)
+            {
+                return "The cake is still baking!";
+            }
+            else
+            {
+                return "The timer finished ages ago!";
+            }
         }
 
         //TODO: Extension 2: Estimate Prep Time
@@ -35,7 +46,16 @@ namespace csharp_fundamentals_methods.Main
 
         public double estimatePrepTime(string[] ingredients, int prepTimePerIngredient)
         {
-            throw new NotImplementedException();
+            double prepTime = ingredients.Length * prepTimePerIngredient;
+
+            if (prepTime == 0)
+            {
+                return ingredients.Length * 2;
+            }
+            else
+            {
+                return prepTime;
+            }
         }
 
         //TODO: Extension 3: calculateGramsOfSugar that accepts two parameters 1 an array of ingredients that will always contain 3 ingredients AND  2 the number of layers the cake has. The cake will need 100g of sugar per layer, if that ingredient is present in the provided list of ingredients.             The method should return the number of grams of sugar needed to make the cake.
@@ -49,7 +69,13 @@ namespace csharp_fundamentals_methods.Main
 
         public double calculateGramsOfSugar(string[] ingredients, int numberOfCakeLayers)
         {
-            throw new NotImplementedException();
+
+            if (ingredients.Contains("sugar"))
+            {
+                return Convert.ToDouble(numberOfCakeLayers * 100);
+            }
+
+            return 0;
         }
     }
 }
